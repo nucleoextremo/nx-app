@@ -1,1 +1,28 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Núcleo Extremo</title></head><body style="background:#0b0b0b;color:#c9a24a;font-family:Arial;text-align:center;padding:60px">NÚCLEO EXTREMO · en preparación</body></html>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Asistencia · Núcleo Extremo</title>
+<style>body{margin:0;background:#0b0b0b;color:#c9a24a;font-family:Arial,sans-serif;text-align:center;padding-top:90px;letter-spacing:2px}p{color:#bbb;letter-spacing:0}</style>
+</head><body>
+<div><b>NÚCLEO EXTREMO</b></div><p id="m">Cargando…</p>
+<!-- 26-11-2026 · Claude: cargador. Pide la pantalla al sistema de la academia (Apps Script) con la clave del enlace y la muestra aquí, sin la franja de Google. -->
+<script>
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbyxz2fTvaVn6iYEkhkwiUwjvQOI0ZNrDP_t9WG5L9bpMT2EjwbZQQytgdevfhvFi6k4WQ/exec';
+  var k=new URLSearchParams(location.search).get('k')||'';
+  var SHIM='<scr'+'ipt>'+"(function(){var API='https://script.google.com/macros/s/AKfycbyxz2fTvaVn6iYEkhkwiUwjvQOI0ZNrDP_t9WG5L9bpMT2EjwbZQQytgdevfhvFi6k4WQ/exec';function mk(){var ok=null,fail=null;var p=new Proxy({},{get:function(t,n){if(n==='withSuccessHandler')return function(f){ok=f;return p;};if(n==='withFailureHandler')return function(f){fail=f;return p;};if(n==='withUserObject')return function(){return p;};return function(){var a=Array.prototype.slice.call(arguments),o=ok,fl=fail;fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:n,args:a})}).then(function(r){return r.json();}).then(function(j){if(j.ok){if(o)o(j.r);}else{var e=new Error(j.error);if(fl)fl(e);else console.error(e);}}).catch(function(e){if(fl)fl(e);else console.error(e);});};}});return p;}window.google={script:{}};Object.defineProperty(window.google.script,'run',{get:mk});})();"+'</scr'+'ipt>';
+  function msg(t){ document.getElementById('m').textContent=t; }
+  if(!k){ msg('Acceso no autorizado.'); return; }
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'nxHtml',args:['asistencia',k]})})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j.ok){ msg(/autorizado/i.test(j.error)?'Acceso no autorizado.':'Error: '+j.error); return; }
+      var h=j.r.replace(/<head[^>]*>/i,function(x){ return x+SHIM; });
+      document.open(); document.write(h); document.close();
+      document.title='Asistencia · Núcleo Extremo';
+    })
+    .catch(function(){ msg('No se pudo conectar. Revisa el internet y vuelve a abrir la página.'); });
+})();
+</script>
+</body></html>
